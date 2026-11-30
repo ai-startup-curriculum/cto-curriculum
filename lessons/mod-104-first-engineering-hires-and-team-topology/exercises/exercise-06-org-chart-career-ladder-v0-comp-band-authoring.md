@@ -208,6 +208,102 @@ words:
   (typically 6 months out)? Name it now, so future-you
   is not surprised.
 
+### Canonical reading list
+
+A short section at the bottom of `docs/org/README.md`
+listing the public primary-source references the three
+artifacts rest on — listed once here rather than
+re-cited in each artifact. Each row cites the slug
+(e.g. `Levels.fyi`, `Index Ventures Option Plan`); the
+URL and the one-line note on what the reference is
+load-bearing for live here. The set mirrors chapter
+06's two reference sub-sections ("Public references to
+borrow structure from" for the ladder and "Public
+references for calibrating the band" for the comp
+band), bundled so a next reader (first EM, People lead,
+technical-DD reviewer) can replay the lookups without
+hunting through prose.
+
+**Ladder structure — read for shape, not for anchors:**
+
+- **[progression.fyi](https://www.progression.fyi/)**
+  — the public library of published engineering
+  ladders from real companies (Rent the Runway,
+  Kickstarter, Monzo, GitLab, and dozens of others).
+  The single best-organised starting point for the two
+  "read for structure" passes chapter 06 asks for.
+- **[Rent the Runway engineering ladder](https://dresscode.renttherunway.com/blog/ladder)**
+  — the ladder Camille Fournier open-sourced during her
+  time as CTO, the one *The Manager's Path* itself
+  points toward. Mirrored at
+  [github.com/renttherunway/dresscode-project](https://github.com/renttherunway/dresscode-project).
+  Load-bearing for the four-dimensions-per-level shape
+  (scope / impact / behaviour / craft) the v0 inherits.
+- **[CircleCI engineering competency matrix](https://github.com/circleci/engineering-competency-matrix)**
+  — a public competency matrix with the IC and EM
+  tracks separated and the level anchors written at a
+  granularity comparable to a startup v0; context at
+  [circleci.com/blog](https://circleci.com/blog/). Load-
+  bearing as the second structural read.
+
+**Compensation calibration — cite the row, not the
+aggregate:**
+
+- **[Levels.fyi](https://www.levels.fyi/)** —
+  crowdsourced base + equity by level, location, and
+  stage. Primary source for base-salary rows at seed /
+  Series-A; the FAANG columns are denser than the seed
+  / Series-A columns but the trajectory shape is
+  sufficient to calibrate per-level ratios.
+- **[Index Ventures — The Option Plan](https://www.indexventures.com/optionplan/)**
+  — the founder-facing public reference for founding-
+  engineer and early-employee equity ranges by stage.
+  Primary source for the equity side of the first three
+  to five rows of the comp band.
+- **[Carta — State of Startup Compensation](https://carta.com/blog/)**
+  — Carta's aggregated cap-table and equity data,
+  published on a roughly semi-annual cadence. Primary
+  source for the equity-grant band by stage on the
+  post-founding rows; use alongside the Index Ventures
+  Option Plan rather than instead of it.
+- **[Y Combinator Startup School library](https://www.startupschool.org/library)**
+  — YC's founder-facing rules of thumb on founding-
+  engineer equity, published for the YC batch audience.
+  Useful as the seed-stage cross-check when the Carta
+  or Index Ventures row does not resolve the specific
+  grant.
+- **[Pave](https://www.pave.com/)** — the paid startup-
+  compensation benchmark most People leads at seed /
+  Series-A subscribe to. Typically not CTO-accessible
+  directly; annotate affected rows `<comp: pending Pave
+  / Radford benchmark>` and cite the Levels.fyi
+  placeholder in the interim.
+- **[Radford Global Technology Survey](https://radford.aon.com/)**
+  — the established enterprise-compensation survey.
+  Less useful at seed than Pave but appears in later-
+  stage conversations and in the People-lead hand-off
+  once the comp band becomes a shared artifact.
+
+**Books the artifacts anchor to:**
+
+- **Camille Fournier — *The Manager's Path*** —
+  [oreilly.com](https://www.oreilly.com/library/view/the-managers-path/9781491973882/).
+  The CTO / VP-Eng / EM chapters describe the
+  behaviour-anchor structure the v0 uses, and the
+  calibration-meeting chapter is the closest canonical
+  reading on the ladder's re-run rhythm.
+- **Will Larson — *Staff Engineer*** —
+  [staffeng.com/book](https://staffeng.com/book). The
+  Tech-Lead / Architect / Solver / Right-Hand archetype
+  vocabulary the top-of-IC-track (L3) anchors reference.
+
+Bundling the references here, rather than scattering
+them across the starter-guidance bullets, is what makes
+the package reproducible: a next reader can replay the
+lookups from one place and can tell at a glance whether
+a cell in the comp band is backed by a cited row or by
+a placeholder annotation.
+
 ## Starter guidance
 
 - **Read at least two public ladders for structure —
