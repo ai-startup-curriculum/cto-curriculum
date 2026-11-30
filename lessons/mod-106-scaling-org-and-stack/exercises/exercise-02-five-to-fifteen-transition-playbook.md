@@ -226,6 +226,128 @@ incident, named `YYYY-MM-DD-short-slug.md`).
   — with the note that GitLab's is far past the
   size a 5-15 team should be reading as a template.
 
+### Canonical reading list
+
+A short section at the bottom of
+`docs/eng-handbook/README.md` listing the public
+primary-source references the six artifacts rest on —
+listed once here rather than re-cited in each
+artifact. Each row cites the slug (e.g. `Google SRE
+Book`, `Rust RFCs`); the URL and the one-line note on
+what the reference is load-bearing for live here. The
+set mirrors chapter 02's in-prose citations, bundled
+so a next reader (the first tech lead, the first
+on-call primary, the first new hire) can replay the
+lookups from one place without hunting through the
+six artifacts.
+
+**Tech-lead role — read for the role vocabulary:**
+
+- **Camille Fournier — *The Manager's Path*** —
+  [oreilly.com](https://www.oreilly.com/library/view/the-managers-path/9781491973882/).
+  The tech-lead chapter distinguishes the lead-of-a-
+  slice variant from the engineering-manager role.
+  Load-bearing for the "what the tech lead is NOT"
+  section of artifact 1.
+
+**On-call rotation — read for the operational shape:**
+
+- **Google SRE Book — *Being On-Call*** —
+  [sre.google/sre-book/being-on-call](https://sre.google/sre-book/being-on-call/).
+  The canonical operational framing — ack windows,
+  escalation ladders, toil budget. Load-bearing for
+  the rotation design in artifact 2 and the
+  `on-call/page-path.md` document specifically.
+- **PagerDuty** —
+  [pagerduty.com](https://www.pagerduty.com/) —
+  **Opsgenie** —
+  [atlassian.com/software/opsgenie](https://www.atlassian.com/software/opsgenie)
+  — **incident.io** —
+  [incident.io](https://incident.io/) —
+  **Grafana OnCall** —
+  [grafana.com/products/oncall](https://grafana.com/products/oncall/).
+  The four vendor product pages, cited by product
+  page rather than category so the next reader can
+  reproduce the pricing-tier and feature-matrix
+  lookup without re-searching.
+
+**Blameless post-mortem — read for the just-culture
+lineage:**
+
+- **Sidney Dekker — *The Field Guide to Understanding
+  'Human Error'*** —
+  [sidneydekker.com](https://sidneydekker.com/books/).
+  The academic ancestor of the just-culture framing;
+  substrate reading for arguing against a "we need to
+  hold someone accountable" pushback in the incident
+  review.
+- **John Allspaw — *Blameless PostMortems and a Just
+  Culture*** (Etsy, 2012) —
+  [etsy.com/codeascraft/blameless-postmortems](https://www.etsy.com/codeascraft/blameless-postmortems/).
+  The essay that landed the just-culture framing in
+  industry practice. Load-bearing for the
+  what-went-badly attribution language the template
+  in artifact 3 inherits.
+- **Google SRE Book — *Postmortem Culture*** —
+  [sre.google/sre-book/postmortem-culture](https://sre.google/sre-book/postmortem-culture/).
+  The operational translation of the just-culture
+  framing — six-section template, action-items-as-
+  code, publish-to-the-team discipline.
+
+**RFC process — read the primary entry points, not
+aggregator writeups:**
+
+- **Rust RFCs** —
+  [github.com/rust-lang/rfcs](https://github.com/rust-lang/rfcs).
+  The repo README defines the
+  [when-you-need-to-follow-this-process](https://github.com/rust-lang/rfcs#when-you-need-to-follow-this-process)
+  rule; the template and the closed-PR history are
+  the primary reference.
+- **Oxide RFD 1** —
+  [rfd.shared.oxide.computer/rfd/0001](https://rfd.shared.oxide.computer/rfd/0001)
+  and the public blog introduction at
+  [oxide.computer/blog/rfd-1-requests-for-discussion](https://oxide.computer/blog/rfd-1-requests-for-discussion).
+  An industry example of a startup running the
+  process from day one.
+- **Python PEPs** —
+  [peps.python.org](https://peps.python.org/). The
+  primary source of the status-transition vocabulary
+  (Draft / Accepted / Rejected / Withdrawn) artifact
+  4's process doc inherits.
+
+**Planning cadence — cite the primary framing:**
+
+- **David Anderson — *Kanban: Successful Evolutionary
+  Change for Your Technology Business*** —
+  [leankanban.com/kanban-books](http://leankanban.com/kanban-books/).
+  The primary source for the WIP-limited continuous-
+  flow framing.
+- **The Scrum Guide** —
+  [scrumguides.org](https://scrumguides.org/). The
+  primary source for the two-week sprint framing.
+  Cite one or both depending on which the cadence
+  in artifact 5 inherits from.
+
+**Engineering handbook — read for shape, not
+wholesale import:**
+
+- **GitLab's public engineering handbook** —
+  [about.gitlab.com/handbook/engineering](https://about.gitlab.com/handbook/engineering/).
+  Far past the size a 5-15 team should maintain;
+  useful as the far-right reference for how big the
+  handbook can get.
+- **Basecamp / 37signals — *Getting Real*** —
+  [basecamp.com/gettingreal](https://basecamp.com/gettingreal).
+  Short, opinionated, closer in size to the 5-15
+  handbook. The counter-frame to GitLab's.
+
+Bundling the references here, rather than scattering
+them across the six artifacts, is what makes the
+playbook reproducible: a next reader can replay the
+lookups from one place and can tell at a glance
+whether an artifact's claim is backed by a cited
+reference or is the author's own rule of thumb.
+
 ## Starter guidance
 
 - **Do not import a template wholesale.** GitLab's
