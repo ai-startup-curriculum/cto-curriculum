@@ -102,6 +102,69 @@ and today's date at the top; add a `Next review:`
 date one month out. The plan is intended to be re-read
 at every monthly board update.
 
+### Canonical reading list
+
+A short section at the bottom of
+`docs/hiring/hiring-plan.md` listing the public
+primary-source references the `Fully-loaded cost / year`
+and `Comp band source` columns rest on — listed once
+here rather than re-cited row-by-row. Each row cites the
+slug (e.g. `Levels.fyi`, `Index Ventures Option Plan`);
+the URL and the one-line note on what the reference is
+load-bearing for live here:
+
+- **[U.S. Bureau of Labor Statistics — Employer Costs
+  for Employee Compensation (ECEC)](https://www.bls.gov/news.release/ecec.toc.htm)**
+  — the canonical US primary source for employer costs
+  by compensation component (wages and salaries,
+  insurance, retirement, legally required benefits).
+  The fully-loaded multiplier the plan uses in the
+  `Fully-loaded cost / year` column should be
+  calibrated against the most recent ECEC release for
+  the "management, professional, and related" or
+  "private industry" occupation group, not against the
+  1.3-1.5x rule of thumb alone.
+  <!-- needs-research: cross-reference the current ECEC
+  release's wages-as-share-of-total-compensation ratio
+  against the chapter's 1.3-1.5x multiplier range for
+  the "management, professional, and related" group,
+  US, most recent quarter. -->
+- **[Levels.fyi](https://www.levels.fyi/)** —
+  crowdsourced base + equity by level and geography.
+  Primary source for the base-salary side of rows at
+  seed / Series-A stage; the FAANG columns are
+  denser, but the seed / Series-A columns are
+  sufficient to calibrate trajectory shape per role.
+- **[Index Ventures Option Plan](https://www.indexventures.com/optionplan/)**
+  — the founder-facing public reference for founding-
+  engineer and early-employee equity ranges by stage.
+  Primary source for the equity side of the comp band
+  on the first three to five rows.
+- **[Carta — State of Startup Compensation](https://carta.com/blog/)**
+  — Carta's aggregated cap-table and equity data,
+  published on a roughly semi-annual cadence. Primary
+  source for the equity-grant band by stage on the
+  post-founding rows; use alongside Index Ventures
+  Option Plan rather than instead of it.
+- **[Y Combinator Startup School library](https://www.startupschool.org/library)**
+  — YC's founder-facing rules of thumb on founding-
+  engineer equity, published for the YC batch audience.
+  Used as the seed-stage equity calibration when the
+  Carta or Index Ventures row does not resolve the
+  specific grant.
+- **[Pave](https://www.pave.com/)** — the paid People /
+  HR benchmark the comp band is formally priced against
+  before an offer is drafted. Typically not CTO-
+  accessible directly; annotate affected rows
+  `<comp: pending Pave / Radford benchmark>` and cite
+  the Levels.fyi placeholder in the interim.
+
+Bundling the references here, rather than scattering
+them across the starter-guidance bullets, is what makes
+the plan reproducible: the next reader (first EM,
+fractional CFO, lead investor) can replay the lookups
+without hunting through prose.
+
 ## Starter guidance
 
 - **Base is not the cost.** If your plan's per-row
