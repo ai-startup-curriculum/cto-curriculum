@@ -269,6 +269,174 @@ Sections:
   load and the current team lacks the domain
   depth.
 
+### Canonical reading list
+
+A short section at the bottom of
+`docs/scaling/platform/README.md` listing the public
+primary-source references the seven artifacts rest on
+— listed once here rather than re-cited in each of
+the four per-category deep-dives. Each row cites the
+author (where a book), the title, the URL, and the
+one-line note on what the reference is load-bearing
+for. The set mirrors chapter 06's
+load-bearing-references section, bundled so a next
+reader (the CFO on the platform-investment slice of
+the budget, the VP Eng on the operational execution,
+the senior architect inheriting the deferred
+decisions) can replay the lookups from one place
+without hunting through the per-category deep-dives.
+
+**Test and deploy discipline — read for the CI and
+rollout substrate:**
+
+- **Jez Humble & David Farley — *Continuous
+  Delivery*** —
+  [continuousdelivery.com](https://continuousdelivery.com/).
+  The canonical reference on the build / test /
+  deploy pipeline as a single engineered system.
+  Load-bearing for `test-infrastructure.md` and
+  `deploy-infrastructure.md`, specifically the
+  5-15 → 15-50 rows where the CI pipeline becomes
+  dedicated-runner-sized and the deploy pipeline
+  introduces progressive rollout.
+- **Michael Nygard — *Release It!* (2nd ed.)** —
+  [pragprog.com/titles/mnee2/release-it-second-edition](https://pragprog.com/titles/mnee2/release-it-second-edition/).
+  The canonical reference on stability patterns
+  (circuit breakers, bulkheads, timeouts) that the
+  deploy-infrastructure deep-dive inherits for the
+  15-50 → 50-150 progressive-rollout and rollback
+  design.
+
+**Observability discipline — read the Google SRE
+chapters, not aggregator summaries:**
+
+- **Google SRE Book — *Practical Alerting*** —
+  [sre.google/sre-book/practical-alerting](https://sre.google/sre-book/practical-alerting/).
+  The canonical reference on symptom-based alerting
+  — paging only on things a human needs to act on.
+  Load-bearing for the observability deep-dive's
+  15-50 and 50-150 rows, specifically the
+  alerting-on-SLO practice the MTTR number depends
+  on.
+- **Google SRE Book — *Service Level Objectives*** —
+  [sre.google/sre-book/service-level-objectives](https://sre.google/sre-book/service-level-objectives/).
+  The canonical reference on the SLI / SLO /
+  error-budget vocabulary. Load-bearing for the
+  observability deep-dive at 50-150, where the
+  service catalogue (developer-platform category)
+  takes SLOs as a first-class attribute per
+  service.
+
+**Developer-platform discipline — read the Team
+Topologies vocabulary and the platform-engineering
+community:**
+
+- **Matthew Skelton & Manuel Pais — *Team
+  Topologies*** —
+  [teamtopologies.com](https://teamtopologies.com/).
+  The canonical reference on platform-as-a-product
+  and the four team types (stream-aligned,
+  enabling, complicated-subsystem, platform).
+  Load-bearing for `developer-platform.md`,
+  specifically the platform-team interaction mode
+  at the 15-50 and 50-150 stages and the "the
+  platform team's customer is the stream-aligned
+  team" framing.
+- **platformengineering.org** —
+  [platformengineering.org](https://platformengineering.org/).
+  The community site for the internal developer
+  platform movement. Load-bearing for the
+  developer-platform deep-dive's 50-150 row where
+  the Backstage / Cortex / Port / OpsLevel vendor
+  selection assumes shared terminology for golden
+  paths, service catalogues, and self-service.
+
+**DORA calibration — read the research entry
+point, not the per-year report summaries:**
+
+- **DORA — Research** —
+  [dora.dev/research](https://dora.dev/research/).
+  The DORA research site — primary source for the
+  four keys, the elite / high / medium / low
+  cutoffs, and the capability catalogue the four
+  platform categories map to. Load-bearing for
+  the DORA-impact column of the matrix, cited as a
+  calibration reference rather than as a numeric
+  target per the starter-guidance bullet on
+  goal-ification.
+
+**Compensation sourcing — the matrix's cost-line
+rows need named rows, not invented numbers:**
+
+- **Levels.fyi** —
+  [levels.fyi](https://www.levels.fyi/) —
+  **Pave** — [pave.com](https://www.pave.com/) —
+  **Index Ventures Option Plan** —
+  [indexventures.com/optionplan](https://www.indexventures.com/optionplan/).
+  The three sourcing frames for the engineer-cost
+  the matrix's cost-line column rests on; the
+  comp-band-derived methodology is specified in
+  [`mod-104` chapter 06](../../mod-104-first-engineering-hires-and-team-topology/06-org-chart-career-ladder-and-comp-band.md).
+  Cite one of these rows (plus the fully-loaded
+  multiplier noted in
+  [`mod-104` exercise 01](../../mod-104-first-engineering-hires-and-team-topology/exercises/exercise-01-hiring-plan-against-roadmap-and-runway.md))
+  against each cost-line entry.
+
+**Build-vs-buy discipline — the earn-its-keep
+test's five-question framework lives in `mod-103`:**
+
+- **[`mod-103`](../../mod-103-build-vs-buy-and-platform-economics/README.md)**.
+  The five-question framework the
+  `earn-its-keep-results/` files inherit (named
+  internal customer, sized cost-to-carry,
+  explicit vs.-buy alternative,
+  product-team-first alternative, time-boxed
+  pilot with cancel criteria). Load-bearing for
+  artifact 6 specifically, and for the matrix's
+  investment-shape column insofar as any
+  "charter a platform team" cell is a
+  build-decision the test has to clear.
+
+**Big-tech engineering blogs — directional
+references, not reference architectures:**
+
+- **Uber Engineering blog** —
+  [uber.com/en-US/blog/engineering](https://www.uber.com/en-US/blog/engineering/).
+  **Airbnb Tech Blog** —
+  [medium.com/airbnb-engineering](https://medium.com/airbnb-engineering).
+  **Netflix Tech Blog** —
+  [netflixtechblog.com](https://netflixtechblog.com/).
+  Entry points to the primary publications, not
+  aggregator recaps. Cited in a matrix cell or a
+  per-category deep-dive as a *directional*
+  reference per the starter-guidance anti-pattern
+  on imported big-tech stacks; the earn-its-keep
+  test is what converts the signal into a local
+  sizing call.
+
+**Senior-architect deferrals — the one primary
+source cited by `deferral-list.md`:**
+
+- **AWS SaaS Lens** —
+  [docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html).
+  The silo / pool / bridge multi-tenancy
+  vocabulary cited in the senior-architect
+  deferral row. Load-bearing for the deferral
+  entry on multi-tenancy isolation at scale;
+  cited so the CTO can discuss the architect's
+  proposal at the board level without having to
+  author the architecture themselves (per
+  chapter 04's CTO-role delta).
+
+Bundling the references here, rather than
+scattering them across the four per-category
+deep-dives, is what makes the platform-investment
+matrix reproducible: a next reader can replay the
+lookups from one place and can tell at a glance
+whether a matrix cell's named vendor, cost line,
+or DORA impact is backed by a cited reference or
+is the author's own rule of thumb.
+
 ## Starter guidance
 
 - **Fill the matrix at your current stage first,
