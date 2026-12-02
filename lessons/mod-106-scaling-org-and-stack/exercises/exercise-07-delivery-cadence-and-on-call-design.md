@@ -447,16 +447,11 @@ than the SRE-book adaptation alone:**
   [fema.gov/emergency-managers/nims](https://www.fema.gov/emergency-managers/nims).
   The current-day keeper of the ICS specification
   the SRE book's *Managing Incidents* chapter is
-  adapting from. The IS-100 training ("ICS-100 —
-  Introduction to the Incident Command System") is
-  the common entry-level reading.
-  <!-- needs-research: the canonical primary source
-  the SRE book is adapting from. The SRE book cites
-  the fire-service ICS without pinning a specific
-  FEMA / NIMS revision; confirm the specific primary
-  URL (FEMA NIMS program, IS-100 training, or an
-  older US Forest Service / ICS-SG original) before
-  writing it into the playbook. -->
+  adapting from (current doctrine: *NIMS* Third
+  Edition, October 2017). The IS-100 training
+  ("ICS-100 — Introduction to the Incident Command
+  System") is the common entry-level reading —
+  [fema.gov/emergency-managers/national-preparedness/training/course/100c](https://www.fema.gov/emergency-managers/national-preparedness/training/course/100c).
 - **PagerDuty — Incident Response** —
   [response.pagerduty.com](https://response.pagerduty.com/).
   The public operational playbook PagerDuty
@@ -625,20 +620,12 @@ reference or is the author's own rule of thumb.
   [*Managing Incidents*](https://sre.google/sre-book/managing-incidents/)
   so the pattern is not read as a Google-
   specific invention. FEMA's National Incident
-  Management System ([FEMA NIMS](https://www.fema.gov/emergency-managers/nims))
+  Management System ([FEMA NIMS](https://www.fema.gov/emergency-managers/nims),
+  current doctrine *NIMS* Third Edition, October 2017)
   is the current-day keeper of the ICS
-  specification; the IS-100 training ("ICS-100 —
-  Introduction to the Incident Command System")
+  specification; the IS-100 training
+  ([ICS-100 — Introduction to the Incident Command System](https://www.fema.gov/emergency-managers/national-preparedness/training/course/100c))
   is the common entry-level reading.
-  <!-- needs-research: the canonical primary
-  source the SRE book is adapting from. The SRE
-  book's *Managing Incidents* chapter cites the
-  fire-service ICS without pinning a specific
-  FEMA / NIMS revision; confirm the specific
-  primary URL (FEMA NIMS program, IS-100
-  training, or an older US Forest Service /
-  ICS-SG original) before writing it into the
-  playbook. -->
 - **The 15-minute primary-ack default is a
   chapter 07 convention, not a sourced
   universal.** Artifact 2 pins the primary ack
@@ -652,13 +639,6 @@ reference or is the author's own rule of thumb.
   tie it to the SLO burn-rate math from
   [*Alerting on SLOs*](https://sre.google/workbook/alerting-on-slos/)
   rather than citing it as a universal.
-  <!-- needs-research: a sourced primary
-  reference for the 15-minute primary-ack
-  default. The chapter cites 15 minutes as a
-  rule of thumb; the common sources (the SRE
-  book's *Being On-Call* chapter, PagerDuty's
-  [response.pagerduty.com](https://response.pagerduty.com/)
-  playbook) do not pin a specific number. -->
 - **Position the three post-mortem references by
   depth so the template-authoring step does not
   scatter searches.** The exercise cites three
