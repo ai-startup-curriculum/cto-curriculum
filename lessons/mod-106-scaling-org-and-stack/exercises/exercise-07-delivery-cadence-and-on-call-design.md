@@ -353,6 +353,181 @@ Plus:
   section describes this loop; the playbook is
   where it lands operationally.
 
+### Canonical reading list
+
+A short section at the bottom of
+`docs/on-call/README.md` listing the public primary-
+source references the four operational artifacts rest
+on — listed once here rather than re-cited across the
+cadence spec, the rotation sub-tree, the post-mortem
+template, and the incident-response playbook. Each
+row cites the author (where a book), the title, the
+URL, and the one-line note on what the reference is
+load-bearing for. The set mirrors chapter 07's in-
+prose citations, bundled so a next reader (the first
+on-call primary at 15-50, the first incident
+commander at 50-150, the new hire reading the four
+artifacts on their first day) can replay the lookups
+from one place without hunting through the four
+artifact files.
+
+**Site reliability substrate — the five Google SRE
+book / workbook chapters the artifacts rest on:**
+
+- **Google SRE Book — *Being On-Call*** —
+  [sre.google/sre-book/being-on-call](https://sre.google/sre-book/being-on-call/).
+  The operational framing — ack windows, escalation
+  ladders, toil budget. Load-bearing for artifact 2's
+  rotation design and the primary / secondary /
+  manager escalation ladder specifically.
+- **Google SRE Book — *Practical Alerting*** —
+  [sre.google/sre-book/practical-alerting](https://sre.google/sre-book/practical-alerting/).
+  The canonical reference on symptom-based alerting
+  — paging only on things a human needs to act on.
+  Load-bearing for `on-call/page-path.md` (the
+  what-pages / what-does-not split) and
+  `on-call/runbook-convention.md` (the runbook-link-
+  in-the-alert-payload rule).
+- **Google SRE Workbook — *Alerting on SLOs*** —
+  [sre.google/workbook/alerting-on-slos](https://sre.google/workbook/alerting-on-slos/).
+  The burn-rate math the pageable-alerts list
+  depends on. Load-bearing for calibrating the
+  primary-ack window in `on-call/README.md` against
+  the service's SLO rather than citing a universal.
+- **Google SRE Book — *Managing Incidents*** —
+  [sre.google/sre-book/managing-incidents](https://sre.google/sre-book/managing-incidents/).
+  The incident-command-system pattern — incident
+  commander, communications lead, operations lead.
+  Load-bearing for artifact 4's response section at
+  the 50-150 stage.
+- **Google SRE Book — *Postmortem Culture*** —
+  [sre.google/sre-book/postmortem-culture](https://sre.google/sre-book/postmortem-culture/).
+  The operational translation of the just-culture
+  framing — six-section template, action-items-as-
+  code, publish-to-the-team discipline. Load-bearing
+  for artifact 3's template and the archive-is-
+  public discipline specifically.
+- **Google — *Site Reliability Workbook* table of
+  contents** —
+  [sre.google/workbook/table-of-contents](https://sre.google/workbook/table-of-contents/).
+  Listed once as the entry point from which to
+  orient if your team decides to lift more than the
+  five chapters above.
+
+**Blameless post-mortem lineage — read in the order
+below so the template-authoring step does not copy
+the template without the framing that makes the
+template work:**
+
+- **John Allspaw — *Blameless PostMortems and a Just
+  Culture*** (Etsy, 2012) —
+  [etsy.com/codeascraft/blameless-postmortems](https://www.etsy.com/codeascraft/blameless-postmortems).
+  The short-read essay that landed the just-culture
+  framing in industry practice. Load-bearing for the
+  what-went-badly attribution language the template
+  in artifact 3 inherits.
+- **Google SRE Book — *Postmortem Culture*** (listed
+  above). The operational discipline — six-section
+  template, action-item tracking, publication
+  discipline.
+- **Sidney Dekker — *The Field Guide to Understanding
+  'Human Error'*** —
+  [sidneydekker.com](https://sidneydekker.com/books/).
+  The book-length deep read on why single-cause
+  narratives mislead. Substrate reading for the
+  plural-root-cause discipline in the template and
+  for arguing against a "we need to hold someone
+  accountable" pushback in the incident review.
+
+**Incident-command system — read the primary rather
+than the SRE-book adaptation alone:**
+
+- **FEMA — National Incident Management System
+  (NIMS)** —
+  [fema.gov/emergency-managers/nims](https://www.fema.gov/emergency-managers/nims).
+  The current-day keeper of the ICS specification
+  the SRE book's *Managing Incidents* chapter is
+  adapting from (current doctrine: *NIMS* Third
+  Edition, October 2017). The IS-100 training
+  ("ICS-100 — Introduction to the Incident Command
+  System") is the common entry-level reading —
+  [fema.gov/emergency-managers/national-preparedness/training/course/100c](https://www.fema.gov/emergency-managers/national-preparedness/training/course/100c).
+- **PagerDuty — Incident Response** —
+  [response.pagerduty.com](https://response.pagerduty.com/).
+  The public operational playbook PagerDuty
+  maintains for the industry. Load-bearing for
+  artifact 4's triage / response / resolution flow
+  and the decide-whether-to-declare-an-incident rule.
+
+**Planning cadence — cite the primary framings, not
+aggregator summaries:**
+
+- **David Anderson — *Kanban: Successful Evolutionary
+  Change for Your Technology Business*** —
+  [leankanban.com/kanban-books](http://leankanban.com/kanban-books/).
+  The primary source for the WIP-limited continuous-
+  flow framing. Load-bearing for the kanban side of
+  artifact 1's kanban-vs-sprint call.
+- **The Scrum Guide** —
+  [scrumguides.org](https://scrumguides.org/). The
+  primary source for the sprint framing. Cite one or
+  both depending on which cadence the team in
+  artifact 1 inherits from.
+
+**DORA calibration — read the research entry point
+rather than the per-year report summaries:**
+
+- **DORA — Research** —
+  [dora.dev/research](https://dora.dev/research/).
+  The home of the annual *Accelerate State of
+  DevOps* report and the elite / high / medium / low
+  performance cutoffs. Load-bearing for artifact 1's
+  DORA-cadence tie and the external anchor the
+  weekly cadence-metrics reading references
+  (alongside the pointer to
+  [exercise 05](exercise-05-dora-four-key-measurement-plan.md)).
+
+**On-call vendor pages — cited by product page so the
+next reader can reproduce the pricing-tier and
+feature-matrix lookup without re-searching:**
+
+- **PagerDuty** —
+  [pagerduty.com](https://www.pagerduty.com/).
+- **Opsgenie (Atlassian)** —
+  [atlassian.com/software/opsgenie](https://www.atlassian.com/software/opsgenie).
+- **incident.io** —
+  [incident.io](https://incident.io/).
+- **Grafana OnCall** —
+  [grafana.com/products/oncall](https://grafana.com/products/oncall/).
+- **FireHydrant** —
+  [firehydrant.com](https://firehydrant.com/).
+
+**Supporting substrate — one-line references for the
+service catalogue and the customer-facing status
+page:**
+
+- **Backstage** —
+  [backstage.io](https://backstage.io/). The open-
+  source service-catalogue baseline for the
+  `runbook-convention.md` document's "where runbooks
+  live" rule. The commercial equivalents (Cortex,
+  Port, OpsLevel) are sized in
+  [exercise 06](exercise-06-platform-investment-sizing-per-stage.md).
+- **Statuspage** —
+  [statuspage.io](https://www.statuspage.io/). The
+  industry default for the public customer-facing
+  status page artifact 4's customer-communication
+  rule assumes. Load-bearing for the when-and-how-
+  customers-get-notified rule specifically.
+
+Bundling the references here, rather than scattering
+them across the four artifacts and the starter-
+guidance bullets, is what makes the operational
+substrate reproducible: a next reader can replay the
+lookups from one place and can tell at a glance
+whether an artifact's claim is backed by a cited
+reference or is the author's own rule of thumb.
+
 ## Starter guidance
 
 - **Extend the 5-to-15 artifacts if they exist.**
@@ -445,20 +620,12 @@ Plus:
   [*Managing Incidents*](https://sre.google/sre-book/managing-incidents/)
   so the pattern is not read as a Google-
   specific invention. FEMA's National Incident
-  Management System ([FEMA NIMS](https://www.fema.gov/emergency-managers/nims))
+  Management System ([FEMA NIMS](https://www.fema.gov/emergency-managers/nims),
+  current doctrine *NIMS* Third Edition, October 2017)
   is the current-day keeper of the ICS
-  specification; the IS-100 training ("ICS-100 —
-  Introduction to the Incident Command System")
+  specification; the IS-100 training
+  ([ICS-100 — Introduction to the Incident Command System](https://www.fema.gov/emergency-managers/national-preparedness/training/course/100c))
   is the common entry-level reading.
-  <!-- needs-research: the canonical primary
-  source the SRE book is adapting from. The SRE
-  book's *Managing Incidents* chapter cites the
-  fire-service ICS without pinning a specific
-  FEMA / NIMS revision; confirm the specific
-  primary URL (FEMA NIMS program, IS-100
-  training, or an older US Forest Service /
-  ICS-SG original) before writing it into the
-  playbook. -->
 - **The 15-minute primary-ack default is a
   chapter 07 convention, not a sourced
   universal.** Artifact 2 pins the primary ack
@@ -472,13 +639,6 @@ Plus:
   tie it to the SLO burn-rate math from
   [*Alerting on SLOs*](https://sre.google/workbook/alerting-on-slos/)
   rather than citing it as a universal.
-  <!-- needs-research: a sourced primary
-  reference for the 15-minute primary-ack
-  default. The chapter cites 15 minutes as a
-  rule of thumb; the common sources (the SRE
-  book's *Being On-Call* chapter, PagerDuty's
-  [response.pagerduty.com](https://response.pagerduty.com/)
-  playbook) do not pin a specific number. -->
 - **Position the three post-mortem references by
   depth so the template-authoring step does not
   scatter searches.** The exercise cites three
