@@ -74,19 +74,21 @@ One page. Sections:
   (still shared), performance reviews (still shared).
 - **Escalation.** Where does the tech lead escalate
   cross-slice questions? To whom, on what cadence?
-- **Time allocation.** What percentage of the tech
-  lead's time is expected to be spent on the tech-
-  lead responsibilities vs. IC work? Fournier's
-  *The Manager's Path*
+- **Time allocation.** What split of the tech
+  lead's week is non-IC (design review, mentorship,
+  RFC authoring, on-call escalation, roadmap) vs.
+  IC coding? Fournier's *The Manager's Path*
   ([oreilly.com](https://www.oreilly.com/library/view/the-managers-path/9781491973882/))
-  discusses the tech-lead role at length; a 20-50%
-  non-IC band is the rule of thumb most commonly
-  cited. Name your target and defend it.
-  <!-- needs-research: a sourced primary reference
-  for the 20-50% tech-lead non-IC time band
-  (currently cited as a rule of thumb; Fournier's
-  book discusses the role but does not pin a
-  specific percentage). -->
+  frames the role as deliberately hybrid — enough
+  hands-on IC work to keep technical judgement
+  calibrated, enough non-IC time for the lead's
+  actual work — without pinning a universal
+  percentage. Name your target split as a concrete
+  range for this specific team (e.g., *"roughly a
+  3-day / 2-day split"*), name what the lead gives
+  up when the split drifts in either direction, and
+  name the mechanism by which the CTO notices the
+  drift (the weekly 1:1, the end-of-week review).
 
 ### Artifact 2 — On-call rotation v1
 
