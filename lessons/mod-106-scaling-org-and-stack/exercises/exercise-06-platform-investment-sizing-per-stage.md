@@ -560,20 +560,30 @@ is the author's own rule of thumb.
   row, if your People lead has access) you
   derived the engineer-cost against — a $60k
   line item without a sourced row is an invented
-  number.
-  <!-- needs-research: a sourced primary
-  reference for the chapter-06 per-stage
-  platform-investment sizing fractions
-  ("~10% of one engineer" at 5-15; "2-4 engineer
-  platform team" at 15-50; "multi-team platform
-  investment" at 50-150). These are rule-of-
-  thumb sizings; the closest canonical readings
-  are Team Topologies
+  number. The per-stage *sizing fractions* the
+  cost line multiplies against — *"~10% of one
+  engineer"* at 5-15, *"2-4 engineer platform
+  team"* at 15-50, *"multi-team platform
+  investment"* at 50-150 — are
+  [chapter 06](../06-platform-investment-sizing.md)'s
+  own heuristic rather than a cited universal.
+  Team Topologies
   ([teamtopologies.com](https://teamtopologies.com/))
-  on platform-team scope and the
-  platformengineering.org community guidance,
-  neither of which pin a specific headcount at
-  these stage bands. -->
+  frames the platform team as a product-serving
+  interaction mode whose size is set by the
+  stream-aligned teams it supports, not by a
+  stage-indexed headcount; the
+  platformengineering.org community
+  ([platformengineering.org](https://platformengineering.org/))
+  publishes the vocabulary and the reference
+  patterns without pinning a specific headcount
+  at these bands either. Apply the chapter's
+  fractions to your team's actual load — CI
+  wall-clock, service count, incident volume,
+  ramp-up time — and defend the resulting
+  number against the earn-its-keep test; do not
+  carry the fractions through to the matrix as
+  if they were a sourced constant.
 - **Big-tech reference stacks are directional
   blog posts, not reference architectures.**
   When chapter 06's 15-50 anti-pattern (the
