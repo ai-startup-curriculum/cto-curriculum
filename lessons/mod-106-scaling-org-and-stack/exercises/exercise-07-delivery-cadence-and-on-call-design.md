@@ -273,10 +273,30 @@ chapter 07:
   backlog with the same priority weight as
   feature work (chapter 07 15-50 discipline).
 
-Plus the *published-to-the-team* discipline note —
-the post-mortem is posted to the eng org, not left
-in a private folder — and a pointer to
-[sre.google/sre-book/postmortem-culture](https://sre.google/sre-book/postmortem-culture/).
+Plus two process notes at the top of the template so
+a reader of the completed post-mortem sees the
+discipline framing before the six sections:
+
+- **Calendar hold before close.** The calendar hold
+  for this post-mortem meeting was placed on the
+  attendees' calendars *before* the on-call primary
+  declared the incident resolved — not after. The
+  note is the receipt that the hold exists;
+  `on-call/incident-response.md`'s resolution step is
+  where the discipline lives. Chapter 07's 15-50
+  framing is that a post-mortem without a pre-close
+  calendar hold does not reliably happen.
+- **Published to the eng org.** The completed
+  post-mortem is posted to the engineering
+  organisation — not left in a private folder,
+  not sent only to the incident participants. The
+  archive at `on-call/post-mortem/archive/` is
+  public within the eng org. The operational
+  translation of the just-culture framing is in
+  [sre.google/sre-book/postmortem-culture](https://sre.google/sre-book/postmortem-culture/);
+  the publish-to-the-team discipline is the piece
+  that keeps the template from becoming a private
+  compliance artifact.
 
 `on-call/post-mortem/archive/README.md` — a short
 convention document:
