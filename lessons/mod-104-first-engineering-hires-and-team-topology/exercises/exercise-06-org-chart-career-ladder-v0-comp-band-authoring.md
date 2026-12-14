@@ -387,22 +387,46 @@ a placeholder annotation.
     for the YC founder-facing rules of thumb on
     founding-engineer equity — a useful cross-check for
     the early-employee end of the band.
-- **The "~6 month" calibration cadence is a rule of
-  thumb, not a sourced figure.** Chapter 06 names a
-  half-yearly re-read for the ladder because that is the
-  cadence most tech companies default to; the actual
-  right cadence for your company is a function of your
-  perf-review rhythm (if you have one yet), your
-  calibration maturity, and the rate at which headcount
-  is churning the ladder's scope anchors. Name the
-  cadence you chose in the index, and name the trigger
-  that would move it earlier.
-  <!-- needs-research: a sourced primary reference for
-  the six-month calibration cycle as an industry norm at
-  pre-Series-B scale (currently cited as a rule of
-  thumb; the closest canonical reading is Fournier's
-  *The Manager's Path* on calibration meetings, which
-  does not pin the cadence). -->
+- **The "~6 month" calibration cadence is an industry
+  convention inherited from the twice-yearly perf-
+  review cycle, not a sourced figure for the ladder
+  itself.** Chapter 06 names a half-yearly re-read for
+  the ladder because the ladder is re-read *when the
+  calibration meeting is held*, and the calibration
+  meeting at a tech company is typically run on the
+  company's perf-review cycle — which most tech
+  companies default to twice a year. The chain of
+  reasoning is sourced only at its middle link:
+  Camille Fournier's *The Manager's Path*
+  ([oreilly.com](https://www.oreilly.com/library/view/the-managers-path/9781491973882/))
+  describes the calibration-meeting *mechanics* (how
+  the conversation is run, who attends, what the
+  artifacts are) as a load-bearing manager practice,
+  but the book does not pin the *frequency* of the
+  meeting as six months or any other number. The first
+  link — "twice-yearly perf-review cycles are the US
+  tech-industry default" — rests on industry convention
+  rather than a single primary source. The actual
+  right cadence for your company is therefore a
+  function of your perf-review rhythm (if you have one
+  yet), your calibration maturity, and the rate at
+  which headcount is churning the ladder's scope
+  anchors. Name the cadence you chose in the index,
+  name the perf-cycle it is tied to (or name "no
+  perf-cycle yet; cadence driven by headcount churn"),
+  and name the trigger that would move it earlier. If
+  the company has no perf-cycle yet at seed, "re-read
+  at the first calibration meeting" is a more honest
+  cadence than "every six months, counting from today"
+  — the trigger is the cycle, not the calendar.
+  <!-- needs-research: a sourced primary reference
+  that pins the twice-yearly perf-review cycle as the
+  US tech-industry default at pre-Series-B scale
+  (currently cited as industry convention; Fournier's
+  *The Manager's Path* describes calibration-meeting
+  mechanics without pinning the cadence, and a Lattice
+  or CultureAmp vendor-documentation citation is not a
+  substitute for a primary source). -->
 
 ## Acceptance criteria
 
