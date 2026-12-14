@@ -116,19 +116,35 @@ load-bearing for live here:
 - **[U.S. Bureau of Labor Statistics — Employer Costs
   for Employee Compensation (ECEC)](https://www.bls.gov/news.release/ecec.toc.htm)**
   — the canonical US primary source for employer costs
-  by compensation component (wages and salaries,
-  insurance, retirement, legally required benefits).
-  The fully-loaded multiplier the plan uses in the
-  `Fully-loaded cost / year` column should be
-  calibrated against the most recent ECEC release for
-  the "management, professional, and related" or
-  "private industry" occupation group, not against the
-  1.3-1.5x rule of thumb alone.
-  <!-- needs-research: cross-reference the current ECEC
-  release's wages-as-share-of-total-compensation ratio
-  against the chapter's 1.3-1.5x multiplier range for
-  the "management, professional, and related" group,
-  US, most recent quarter. -->
+  by compensation component. The quarterly release
+  publishes hourly employer costs and each component's
+  share of total compensation, split into **wages and
+  salaries** and **total benefits**, with benefits
+  broken into **paid leave**, **supplemental pay**,
+  **insurance**, **retirement and savings**, and
+  **legally required benefits** (see the BLS
+  [ECEC technical note](https://www.bls.gov/ncs/ect/)
+  for the standing component definitions). Two rows
+  carry most of the signal for a US seed / Series-A
+  hiring plan: the **private-industry** row (reported
+  in the civilian-workers table and the private-
+  industry table of the current release) and the
+  **"management, professional, and related"**
+  occupational row (reported in the occupational-group
+  table). The fully-loaded multiplier the plan uses in
+  the `Fully-loaded cost / year` column is computed as
+  the inverse of the wages-and-salaries share of total
+  compensation for the row that most closely matches
+  the plan's hiring profile — not against the 1.3-1.5x
+  rule of thumb alone. Record the release quarter in
+  the plan footer so the next reader can tell which
+  ECEC snapshot the multiplier rests on and can re-run
+  the lookup when the next quarterly release lands.
+  <!-- needs-research: the current-quarter ECEC
+  wages-as-share-of-total-compensation ratio for the
+  "management, professional, and related" row and the
+  private-industry row, cross-referenced against the
+  chapter's 1.3-1.5x multiplier range. -->
 - **[Levels.fyi](https://www.levels.fyi/)** —
   crowdsourced base + equity by level and geography.
   Primary source for the base-salary side of rows at
@@ -238,12 +254,19 @@ without hunting through prose.
   jurisdiction; your CFO or fractional-CFO computes the
   actual multiplier against your real benefits plan,
   payroll-tax jurisdiction, and recruiting-cost
-  assumption. Note the multiplier you used *and* whether
-  it is the placeholder or the CFO-confirmed number.
-  <!-- needs-research: a sourced public reference for
-  the 1.3-1.5x fully-loaded multiplier range at US seed
-  / Series-A stage (currently cited as a rule of thumb
-  without a primary source). -->
+  assumption. The primary-source cross-check is the
+  [BLS ECEC](https://www.bls.gov/news.release/ecec.toc.htm)
+  wages-as-share-of-total-compensation ratio for the row
+  that most closely matches your hiring profile (see the
+  ECEC entry in the [Canonical reading list](#canonical-reading-list)
+  above for which rows to read and which components the
+  release breaks total compensation into); the inverse
+  of that ratio is the component-summed multiplier that
+  the 1.3-1.5x rule of thumb is a rounded, US-wide
+  version of. Note the multiplier you used *and*
+  whether it is the placeholder, the ECEC-derived
+  cross-check, or the CFO-confirmed number computed
+  against your actual benefits plan and jurisdiction.
 - **Equity is a dilution budget, not a cash cost.** The
   `Fully-loaded cost / year` column is cash; the equity
   grant is tracked separately per the chapter's
