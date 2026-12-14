@@ -57,6 +57,7 @@ docs/eng-handbook/
     template.md
     0001-example.md         # first RFC (see below)
   planning-cadence.md       # artifact 5
+  onboarding-checklist.md   # named in artifact 6's ToC
 ```
 
 ### Artifact 1 — Tech-lead role charter
@@ -204,6 +205,21 @@ incident, named `YYYY-MM-DD-short-slug.md`).
   or
   [scrumguides.org](https://scrumguides.org/) or
   both.
+- **The DORA-cadence tie.** One paragraph on where
+  the four DORA numbers (deployment frequency, lead
+  time for changes, change failure rate, MTTR) are
+  read inside the weekly rhythm. Chapter 02's
+  posture at 5-15: the four numbers are a
+  *diagnostic* on which of the six artifacts is or
+  isn't landing (slow lead time → the tech-lead
+  delegation hasn't taken hold; rising change
+  failure rate → the RFC gate isn't catching cross-
+  slice work; flat MTTR → the on-call rotation is a
+  rotation on paper). Cite the DORA research entry
+  point at [dora.dev/research](https://dora.dev/research/)
+  and point to
+  [exercise 05](exercise-05-dora-four-key-measurement-plan.md)
+  for the measurement plan the reading sits on.
 - **CEO / CTO 1:1.** Cadence, agenda, output. (This
   is a hand-off to
   [`mod-108`](../../mod-108-cto-ceo-and-board-communication/README.md);
@@ -216,7 +232,11 @@ incident, named `YYYY-MM-DD-short-slug.md`).
 - **What the handbook is.** One paragraph.
 - **Table of contents** — the list of sections that
   the handbook will contain in v1. At v0 many
-  sections are stubs; the ToC is the outline.
+  sections are stubs; the ToC is the outline. The
+  v0 ToC names at minimum: the four ADRs from
+  [exercise 01](exercise-01-zero-to-five-first-process-drill.md),
+  the five artifacts above, and the onboarding
+  checklist (see below).
 - **Ownership and update cadence.** Who owns each
   section, when it is reviewed. Rule of thumb: each
   section reviewed monthly by its named owner (10
@@ -227,6 +247,18 @@ incident, named `YYYY-MM-DD-short-slug.md`).
   [basecamp.com/gettingreal](https://basecamp.com/gettingreal)
   — with the note that GitLab's is far past the
   size a 5-15 team should be reading as a template.
+
+Plus a short `onboarding-checklist.md` — the chapter's
+sixth sub-artifact. The checklist is the ordered list
+of tasks a new hire completes in their first week —
+chapter 02's example: accounts provisioned, local dev
+environment running against the ADR-0004 bring-up
+path, first PR merged, first on-call shadow shift,
+first RFC read end-to-end, first post-mortem read. One
+page; concrete tasks rather than aspirations; owner
+named per task. The checklist is the artifact that
+converts the rest of the handbook from a reference
+document into an operational onboarding path.
 
 ### Canonical reading list
 
@@ -391,6 +423,26 @@ reference or is the author's own rule of thumb.
   cross-slice work. If the six do not cross-
   reference, they are six documents rather than one
   playbook.
+- **Name the anti-patterns the chapter calls out in
+  the artifacts they live in.** The on-call rotation
+  should name the *CTO-is-always-primary* failure
+  mode and the escape hatch (the CTO explicitly
+  rotates off for stretches at a time); the RFC
+  process should name the *RFC-required-for-every-
+  change* bottleneck and the escape rule (*"a change
+  that affects someone who is not in the room"*);
+  the planning cadence should name the *cadence-
+  becomes-governance-layer* failure mode and the
+  cut-back posture (meetings grow; cut them back
+  ruthlessly). An artifact that only names the happy
+  path is a compliance artifact, not a playbook.
+- **The handbook's failure mode is staleness, not
+  absence.** Chapter 02's remedy is the monthly
+  per-section 10-minute review by the named owner.
+  Artifact 6's "ownership and update cadence" is
+  where that discipline lives — if the handbook has
+  no named owner per section, it rots inside the
+  first two hires.
 - **Cite the on-call vendor by product page, not by
   category.** The four vendors named in artifact 2's
   page-path live at [PagerDuty](https://www.pagerduty.com/),
@@ -454,6 +506,14 @@ Your drill output is complete when:
   post-mortem template).
 - The handbook v0 outline names an owner for every
   section. Unowned sections rot.
+- The onboarding checklist names concrete first-week
+  tasks (accounts, dev-env bring-up, first PR, first
+  on-call shadow, first RFC read, first post-mortem
+  read), with an owner per task.
+- The planning-cadence spec names where the four
+  DORA numbers are read in the weekly rhythm, with a
+  pointer to [exercise 05](exercise-05-dora-four-key-measurement-plan.md)
+  for the measurement plan.
 - The full playbook can be handed to a new hire on
   their first day and they can read it in under 45
   minutes and act on it.
