@@ -160,6 +160,29 @@ Reference the earlier files explicitly.
 - **Handoff.** 15 minutes on Friday, using the
   `handoff-template.md`.
 - **Comp.** Pointer to `on-call/comp.md`.
+- **Error-budget policy (50-150).** The rule that
+  bounds the rotation's page volume. If the service
+  is meeting its SLO, the team ships features; if
+  the service is burning its error budget, the team
+  stops shipping features and spends the rotation
+  on reliability work until the budget replenishes.
+  Named per service, with the SLO target, the
+  burn-rate thresholds from
+  [*Alerting on SLOs*](https://sre.google/workbook/alerting-on-slos/),
+  and the stop-shipping trigger spelled out so the
+  primary who declares *"we are burning budget"* is
+  not re-litigating the policy during an incident.
+  Chapter 07's 50-150 rotation lists this as one
+  of four adds (follow-the-sun, incident-commander
+  role, runbook-per-service, error-budget policy);
+  the broader framing lives in the
+  [*Site Reliability Workbook*](https://sre.google/workbook/table-of-contents/).
+  If the stage is 5-15 or 15-50, name the policy
+  as deferred with a one-sentence note on the
+  trigger (usually: the first on-call rotation
+  whose page volume regularly exceeds the SRE-book
+  *Being On-Call* toil budget) that moves it from
+  deferred to load-bearing.
 - **Canonical reading list.** The five Google SRE
   book / workbook chapters the four artifacts
   rest on — [*Being On-Call*](https://sre.google/sre-book/being-on-call/),
@@ -602,6 +625,29 @@ reference or is the author's own rule of thumb.
   alert exists without a runbook link in the
   payload"*) and enforce it in the alert-
   curation loop.
+- **The error-budget policy is the 50-150
+  rotation's work-governance rule.** Chapter 07's
+  50-150 rotation lists four adds — follow-the-
+  sun, incident-commander role, runbook-per-
+  service, and the SLI / SLO / error-budget
+  policy. The first three live in the directory
+  shape (rotation README's follow-the-sun bullet,
+  `incident-response.md`'s incident-commander
+  role, `runbook-convention.md`). The fourth
+  lives in the rotation README's error-budget-
+  policy bullet and is what governs whether the
+  team ships features or stops to pay down
+  reliability debt. Without it the rotation
+  defaults to *"we page on symptoms, then go
+  back to feature work"* — the SLO burn-rate
+  math from
+  [*Alerting on SLOs*](https://sre.google/workbook/alerting-on-slos/)
+  becomes a dashboard rather than a stop-the-
+  line rule, and the 15-50 to 50-150 scaling the
+  chapter calls out does not happen. The
+  [*Site Reliability Workbook*](https://sre.google/workbook/table-of-contents/)
+  is the orienting text for the broader SLO /
+  error-budget framing.
 - **The four artifacts read as a system.** The
   cadence spec references the on-call rotation
   (which team owns which services); the on-call
@@ -716,6 +762,17 @@ Your drill output is complete when:
   secondary / manager escalation with ack
   windows, a named vendor, and a real comp
   number (not a placeholder).
+- At 50-150, the on-call rotation README names
+  the error-budget policy — SLO target per
+  service, the burn-rate thresholds the policy
+  references (per
+  [*Alerting on SLOs*](https://sre.google/workbook/alerting-on-slos/)),
+  and the stop-shipping trigger. At 5-15 or
+  15-50, the policy is named as deferred with a
+  one-sentence note on what moves it from
+  deferred to load-bearing (typically the first
+  rotation whose page volume regularly breaches
+  the SRE-book *Being On-Call* toil budget).
 - The runbook convention names the rule that
   every page-worthy alert has a runbook link,
   the runbook template, and where runbooks
