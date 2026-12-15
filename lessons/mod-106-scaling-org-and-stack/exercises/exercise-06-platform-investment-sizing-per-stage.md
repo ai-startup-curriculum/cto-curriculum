@@ -220,6 +220,59 @@ convention document:
   at 0-5 the result is usually *"defer, no
   investment"*.
 
+Each result file carries the five-question
+framework as a headings-level skeleton so the
+decision cannot be smuggled past a missing
+section. Named in order:
+
+1. **Named internal customer(s).** Which stream-
+   aligned team(s) is the investment serving, and
+   what is the concrete pain they are currently
+   paying (slow CI, opaque incident, manual
+   deploy, slow onboarding)? No *"all of
+   engineering"* — name the team(s).
+2. **Sized cost-to-carry.** Engineer-hours per
+   week, computed against the sizing methodology
+   in
+   [`mod-105` chapter 03](../../mod-105-technical-debt-as-business-decision/03-cost-to-carry-and-depreciation-schedule.md),
+   and dollarised against the comp-band-derived
+   engineer cost from
+   [`mod-104` chapter 06](../../mod-104-first-engineering-hires-and-team-topology/06-org-chart-career-ladder-and-comp-band.md).
+   If the carry is below the earn-its-keep
+   threshold in
+   [`mod-103`](../../mod-103-build-vs-buy-and-platform-economics/README.md),
+   the decision is already *defer*.
+3. **Explicit vs.-buy alternative, with named
+   vendor and sourced price.** The buy option is
+   not *"some SaaS"* — name the vendor, cite the
+   product page, and quote the pricing-page tier
+   you sized the carry against. The matrix's
+   named-tooling column is the lookup table for
+   this row.
+4. **Product-team-first alternative.** What
+   happens if the stream-aligned team solves this
+   without a platform investment? If the answer
+   is *"it is already solved and the platform
+   team is just centralising it for its own
+   sake"*, the earn-its-keep test fails. Chapter
+   06's *"it is important that we have a
+   platform team"* failure mode lives here.
+5. **Time-boxed pilot with cancel criteria.**
+   The pilot is 1-2 quarters at most, has a
+   named acceptance test (which DORA number
+   moves by how much, which carry-cost line
+   drops by how much), and has a *cancel*
+   criterion that is concrete enough that the
+   CTO cannot avoid cancelling by renegotiating
+   the test at the end.
+
+The file closes with the **decision** —
+*charter*, *defer*, or *buy* — plus one-line
+rationale. A result file where the decision is
+*charter* but any one of the five sections is a
+placeholder is not a passing test; it is the
+compliance artifact the chapter warns against.
+
 The `earn-its-keep-results/` directory can start
 with a single result file plus the README; the
 directory grows over time as more platform
