@@ -124,27 +124,64 @@ load-bearing for live here:
   **insurance**, **retirement and savings**, and
   **legally required benefits** (see the BLS
   [ECEC technical note](https://www.bls.gov/ncs/ect/)
-  for the standing component definitions). Two rows
-  carry most of the signal for a US seed / Series-A
-  hiring plan: the **private-industry** row (reported
-  in the civilian-workers table and the private-
-  industry table of the current release) and the
-  **"management, professional, and related"**
+  and the [NCS Handbook of Methods](https://www.bls.gov/opub/hom/ncs/)
+  for the standing component definitions and the
+  scope boundary of what the release measures). Two
+  rows carry most of the signal for a US seed /
+  Series-A hiring plan: the **private-industry** row
+  (reported in the civilian-workers table and the
+  private-industry table of the current release) and
+  the **"management, professional, and related"**
   occupational row (reported in the occupational-group
-  table). The fully-loaded multiplier the plan uses in
-  the `Fully-loaded cost / year` column is computed as
-  the inverse of the wages-and-salaries share of total
-  compensation for the row that most closely matches
-  the plan's hiring profile — not against the 1.3-1.5x
-  rule of thumb alone. Record the release quarter in
-  the plan footer so the next reader can tell which
-  ECEC snapshot the multiplier rests on and can re-run
-  the lookup when the next quarterly release lands.
+  table). The ECEC-derived multiplier the plan uses
+  in the `Fully-loaded cost / year` column is computed
+  as the inverse of the wages-and-salaries share of
+  total compensation for the row that most closely
+  matches the plan's hiring profile — not against the
+  1.3-1.5x rule of thumb alone.
+
+  **ECEC is a lower bound on the chapter's fully-
+  loaded cost model, not a drop-in substitute for
+  it.** ECEC measures the compensation components that
+  flow through payroll — wages and salaries, paid
+  leave, supplemental pay (bonuses, shift
+  differentials), insurance (health, life, STD / LTD),
+  retirement and savings (401(k) match, pension), and
+  legally required benefits (Social Security, Medicare,
+  unemployment insurance, workers' compensation) —
+  because those are the components inside the National
+  Compensation Survey's scope of "employer costs for
+  employee compensation." The chapter's fully-loaded
+  number also includes line items the NCS scope does
+  not cover: **recruiting cost** (agency fee or the
+  loaded cost of in-house recruiter time and founder /
+  CTO interview hours), **per-seat vendor cost**
+  (GitHub, Linear / Jira, Datadog, cloud IDE, Notion,
+  1Password, laptop-management, VPN), and **one-off
+  ramp cost** (laptop and peripherals, relocation /
+  immigration, the productive time of the team members
+  onboarding the new hire). Treat the inverted ECEC
+  ratio as the **payroll-side** multiplier and add the
+  off-payroll components from the chapter's model on
+  top, each cited to the invoice, agency contract, or
+  SaaS-seat cost that generates it. Record the
+  release quarter in the plan footer so the next
+  reader can tell which ECEC snapshot the payroll-
+  side multiplier rests on and can re-run the lookup
+  when the next quarterly release lands.
   <!-- needs-research: the current-quarter ECEC
   wages-as-share-of-total-compensation ratio for the
-  "management, professional, and related" row and the
-  private-industry row, cross-referenced against the
-  chapter's 1.3-1.5x multiplier range. -->
+  "management, professional, and related" row and
+  the private-industry row, published in the latest
+  quarterly ECEC release at
+  https://www.bls.gov/news.release/ecec.toc.htm.
+  Record the release quarter alongside the ratio and
+  cross-reference against the chapter's 1.3-1.5x
+  multiplier range, noting that the ECEC-derived
+  figure is the payroll-side lower bound and the
+  chapter's range folds in the off-payroll
+  components (recruiting, per-seat vendor, ramp) that
+  the NCS scope excludes. -->
 - **[Levels.fyi](https://www.levels.fyi/)** —
   crowdsourced base + equity by level and geography.
   Primary source for the base-salary side of rows at
