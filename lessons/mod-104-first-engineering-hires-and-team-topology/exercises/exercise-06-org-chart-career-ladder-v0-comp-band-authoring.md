@@ -224,6 +224,31 @@ band), bundled so a next reader (first EM, People lead,
 technical-DD reviewer) can replay the lookups without
 hunting through prose.
 
+**Org chart — the four team-type labels, read for
+the vocabulary itself (not the examples):**
+
+- **Matthew Skelton and Manuel Pais — *Team
+  Topologies: Organizing Business and Technology
+  Teams for Fast Flow*** (IT Revolution Press) —
+  [teamtopologies.com/book](https://teamtopologies.com/book).
+  The primary source for the four team types the
+  chart labels each team with — **stream-aligned**,
+  **platform**, **enabling**,
+  **complicated-subsystem** — and for the three
+  interaction modes (Collaboration, X-as-a-Service,
+  Facilitating) a chart with temporary reporting
+  lines (an enabling engineer embedded with a
+  stream-aligned team) is implicitly annotating.
+  Exercise 04 is the module's primary applier of
+  the vocabulary; Artifact 1 here inherits the
+  labels unmodified so the org chart and the
+  topology map are reading the same glossary.
+- **[Team Topologies — Key Concepts](https://teamtopologies.com/key-concepts)**
+  — the public summary page the book's authors
+  maintain. Load-bearing as the shorter reference
+  when a next reader (first EM, People lead) is
+  skimming the labels rather than reading the book.
+
 **Ladder structure — read for shape, not for anchors:**
 
 - **[progression.fyi](https://www.progression.fyi/)**
@@ -328,6 +353,29 @@ a placeholder annotation.
   are exercise 01's plan rows. If the chart and the
   plan disagree, one is wrong; do not paper over the
   disagreement.
+- **Use the *Team Topologies* vocabulary unmodified
+  for the team-type labels.** The four labels —
+  stream-aligned, platform, enabling,
+  complicated-subsystem — are the Skelton / Pais
+  glossary from *Team Topologies*
+  ([teamtopologies.com/book](https://teamtopologies.com/book);
+  the [Key Concepts page](https://teamtopologies.com/key-concepts)
+  is the shorter reference). Do not coin your own
+  synonyms ("product team", "infra team", "DX team")
+  on the chart: the whole point of the labels is
+  that they are the same labels the topology map
+  (exercise 04) uses, the same labels chapter 04 is
+  written against, and the same labels a next reader
+  (first EM, People lead, technical-DD reviewer) has
+  already looked up. Rename a label and the cross-
+  link to exercise 04 silently breaks — the chart
+  reads as an HR title inventory rather than a
+  topology view. If a team genuinely does not fit
+  the four labels, prefer **complicated-subsystem**
+  as the escape hatch (the book's own deliberate
+  catch-all for teams whose remit is a specialist
+  sub-system that is not itself a product surface)
+  over coining a fifth label.
 - **Cross-link the first-EM decision (exercise 05).**
   If the promote-vs-hire memo landed on "promote", the
   org chart must show the promoted person in the EM
