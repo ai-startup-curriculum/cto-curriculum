@@ -97,14 +97,47 @@ Three files.
 
 `on-call/README.md` — the rotation:
 
+- **Trigger.** Name the moment that prompted the
+  rotation — chapter 02's load-bearing claim is that
+  the trigger is *"the first customer incident that
+  happened at a time when the CTO was not looking at
+  their phone"*, not a headcount threshold. Naming
+  the trigger in the artifact grounds the rotation
+  in a specific incident rather than a vague
+  *"we are big enough now"* and keeps the escape
+  hatch from the CTO-is-always-primary anti-pattern
+  (chapter 02) on paper.
 - **Roster.** 4-6 engineers on a weekly rotation.
 - **Primary / secondary / escalation.** Ack windows,
-  named escalation targets.
+  named escalation targets. The primary / secondary /
+  tech-lead / CTO ladder is the chapter 02 default;
+  the primary-ack window (chapter 02 convention: 15
+  minutes) should be calibrated against the service's
+  SLO burn rate rather than cited as a universal —
+  see the SRE book's
+  [*Being On-Call*](https://sre.google/sre-book/being-on-call/)
+  for the toil-budget framing the ack-window choice
+  sits inside.
 - **Comp.** The stipend / PTO / comp adjustment. Name
   the number (or the range, if it is comp-band
   dependent).
 - **On-call handoff cadence.** Friday afternoons, 15
   minutes.
+- **Runbook pointer.** One or two sentences noting
+  that every page-worthy alert eventually needs a
+  runbook link in the payload (the
+  rotation-without-runbook anti-pattern from chapter
+  02 — the primary is paged and does not know what
+  to do). The full runbook-per-service discipline and
+  the alert-curation loop live in
+  [chapter 07](../07-delivery-cadence-and-on-call.md)
+  and [exercise 07](exercise-07-delivery-cadence-and-on-call-design.md);
+  the SRE book's
+  [*Practical Alerting*](https://sre.google/sre-book/practical-alerting/)
+  is the primary read on runbook-linked, symptom-
+  based alerting. At 5-15 the pointer and the
+  convention are enough; the enforcement is a 15-50
+  thing.
 
 `on-call/page-path.md` — the operational path:
 
@@ -131,20 +164,72 @@ document template:
 
 ### Artifact 3 — Blameless post-mortem template
 
-One file at `post-mortem/template.md`:
+One file at `post-mortem/template.md`. The six-section
+template from chapter 02 artifact 3 — list the sections
+inline rather than deferring to the chapter so a
+reader who opens the template straight from the
+archive can fill it in without a second tab:
 
-- The six-section template from chapter 02 artifact
-  3 (What happened / Timeline / Root causes / What
-  went well / What went badly / Action items).
-- A note on the *published-to-the-team* discipline.
-- A pointer to
-  [sre.google/sre-book/postmortem-culture](https://sre.google/sre-book/postmortem-culture/)
-  and
-  [www.etsy.com/codeascraft/blameless-postmortems](https://www.etsy.com/codeascraft/blameless-postmortems).
+- **What happened.** User-visible impact, with times.
+- **Timeline.** Detection, first response, mitigation,
+  resolution. Facts only — no narrative, no
+  attribution to a person.
+- **Root cause(s).** Plural. Asserting exactly one
+  cause is a warning sign; the plural-root-cause
+  discipline is the one the template inherits from
+  Sidney Dekker's
+  [*The Field Guide to Understanding 'Human Error'*](https://sidneydekker.com/books/).
+  The template's section heading reads *"Root
+  cause(s)"* rather than *"Root cause"* so the
+  discipline is visible before the author starts
+  filling it in.
+- **What went well.** The response, the alert, the
+  recovery. Named.
+- **What went badly.** Named, and **attributed to the
+  system, not the individual on call.** The
+  template's placeholder language should push a
+  reader toward system attribution — e.g., *"the
+  [alert / runbook / test coverage] did [not] X"*
+  rather than *"the on-call engineer did / did not
+  Y"*. See John Allspaw — *Blameless PostMortems and
+  a Just Culture* (Etsy, 2012) —
+  [www.etsy.com/codeascraft/blameless-postmortems](https://www.etsy.com/codeascraft/blameless-postmortems)
+  for the just-culture framing the attribution
+  language inherits.
+- **Action items.** Owned. Dated. Landed in the
+  engineering backlog with the same priority weight
+  as feature work. Chapter 02's discipline is that an
+  action item without a named owner and a date
+  rots — the template's heading should name both
+  explicitly rather than relying on the author to
+  remember.
+
+Plus a short process-notes block at the top of the
+template so a reader of the completed post-mortem
+sees the discipline framing before the six sections:
+
+- **Published to the eng org.** The completed
+  post-mortem is posted to the engineering team —
+  not left in a private folder, not sent only to the
+  incident participants. The *"first two or three
+  post-mortems set the culture"* claim in chapter 02
+  is why: a template that quietly files the document
+  trains the team on compliance, a template that
+  publishes it trains the team on just-culture. The
+  operational translation of the discipline lives in
+  [sre.google/sre-book/postmortem-culture](https://sre.google/sre-book/postmortem-culture/).
+- **Pointer to the archive.** The top of the
+  template links `post-mortem/archive/` with a
+  one-line note on the naming convention so the
+  author knows where to drop the completed document
+  without hunting.
 
 Plus an empty `post-mortem/archive/README.md` that
 explains the archive convention (one file per
-incident, named `YYYY-MM-DD-short-slug.md`).
+incident, named `YYYY-MM-DD-short-slug.md`) and
+names the archive as public within the eng org — the
+same publication-to-the-team discipline applies to
+every past post-mortem, not just the newest one.
 
 ### Artifact 4 — RFC process document
 
@@ -427,15 +512,27 @@ reference or is the author's own rule of thumb.
   the artifacts they live in.** The on-call rotation
   should name the *CTO-is-always-primary* failure
   mode and the escape hatch (the CTO explicitly
-  rotates off for stretches at a time); the RFC
-  process should name the *RFC-required-for-every-
+  rotates off for stretches at a time), and the
+  *rotation-without-runbook* failure mode and its
+  pointer (every page-worthy alert eventually needs a
+  runbook link in the payload; the full discipline is
+  deferred to [exercise 07](exercise-07-delivery-cadence-and-on-call-design.md));
+  the RFC process should name the *RFC-required-for-every-
   change* bottleneck and the escape rule (*"a change
   that affects someone who is not in the room"*);
   the planning cadence should name the *cadence-
   becomes-governance-layer* failure mode and the
   cut-back posture (meetings grow; cut them back
-  ruthlessly). An artifact that only names the happy
-  path is a compliance artifact, not a playbook.
+  ruthlessly); and the post-mortem template should
+  name the *individual-attribution* failure mode and
+  the system-attribution escape (the what-went-badly
+  placeholder language nudges the author toward
+  *"the [system / process / tool] did [not] X"*
+  rather than *"the on-call engineer did / did not
+  Y"* — see Allspaw's
+  [Etsy essay](https://www.etsy.com/codeascraft/blameless-postmortems/)).
+  An artifact that only names the happy path is a
+  compliance artifact, not a playbook.
 - **The handbook's failure mode is staleness, not
   absence.** Chapter 02's remedy is the monthly
   per-section 10-minute review by the named owner.
@@ -495,7 +592,24 @@ Your drill output is complete when:
   Decision section — a hypothetical open question is
   not enough.
 - The on-call rotation names a comp number, a
-  vendor, and 4-6 named or roleplayed engineers.
+  vendor, 4-6 named or roleplayed engineers, the
+  trigger moment that prompted the rotation
+  (chapter 02's *"the first customer incident that
+  happened at a time when the CTO was not looking at
+  their phone"* framing — your artifact should name
+  the concrete incident or roleplayed equivalent),
+  and a one-sentence runbook pointer that
+  acknowledges the rotation-without-runbook
+  anti-pattern and defers the full discipline to
+  [exercise 07](exercise-07-delivery-cadence-and-on-call-design.md).
+- Each of the four artifacts whose chapter 02 anti-
+  patterns are explicit (on-call rotation, RFC
+  process, planning cadence, post-mortem template)
+  names the anti-pattern and its escape hatch in the
+  artifact itself, not only in the starter guidance.
+  An artifact that lists only the happy path reads
+  as a compliance artifact; the anti-pattern naming
+  is what makes it a playbook.
 - The blameless post-mortem template's language
   attributes what-went-badly to the system, not the
   individual. If a reader could infer *"whose fault
