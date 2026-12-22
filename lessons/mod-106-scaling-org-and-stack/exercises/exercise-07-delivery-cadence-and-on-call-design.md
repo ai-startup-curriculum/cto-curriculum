@@ -151,6 +151,29 @@ Reference the earlier files explicitly.
 - **Roster.** 4-6 engineers per rotation (or per
   team-per-region, at 50-150 follow-the-sun).
   Named or role-played.
+- **Rotation inclusion — guard against the hero
+  rotation.** Every engineer on the team who ships
+  the services the rotation covers is on the
+  rotation; no one is tacitly exempt because they
+  "pick up pages anyway" or because they are the
+  senior engineer who historically owned the
+  service. Chapter 07's hero-rotation anti-pattern
+  is the failure mode this guard addresses — when
+  the implicit-exemption engineer leaves (the
+  first-departure framing from
+  [`03-fifteen-to-fifty-first-management.md`](../03-fifteen-to-fifty-first-management.md)
+  artifact 5), the remaining rotation is helpless.
+  Chapter 07's remedy: rotate deliberately,
+  including the CTO / VP Eng on the earliest
+  rotations at 5-15 and 15-50 so the rotation-as-a-
+  norm is established before the service is a
+  single engineer's domain. The named roster above
+  should contain every engineer who ships the
+  rotation's services; an engineer not on the
+  rotation is listed with a written exemption
+  (the managers-at-some-tiers exemption named in
+  `on-call/comp.md`, a sabbatical, or a parental
+  leave).
 - **Primary / secondary / manager escalation.**
   Ack windows (chapter 07 default: 15 minutes for
   the primary, then secondary, then the team's
@@ -595,6 +618,30 @@ reference or is the author's own rule of thumb.
   failure mode. Set a number, tied to the
   comp band from
   [`mod-104` chapter 06](../../mod-104-first-engineering-hires-and-team-topology/06-org-chart-career-ladder-and-comp-band.md).
+- **The hero rotation is the anti-pattern a
+  named roster is supposed to prevent.** Chapter
+  07 names four on-call anti-patterns — hero
+  rotation, unpaid rotation, no-runbook rotation,
+  alert-storm rotation. Three of the four (unpaid
+  via `on-call/comp.md`, no-runbook via
+  `runbook-convention.md`, alert-storm via the
+  alert-curation loop in `on-call/page-path.md`)
+  are addressed elsewhere in this exercise; the
+  hero-rotation guard lives in the roster. The
+  failure mode: one senior engineer takes most of
+  the pages, the rest of the team never develops
+  the operational muscle, and when that engineer
+  leaves (chapter 03 artifact 5 at
+  [`03-fifteen-to-fifty-first-management.md`](../03-fifteen-to-fifty-first-management.md))
+  the team cannot triage the services they
+  nominally own. Chapter 07's remedy is to rotate
+  deliberately — including the CTO / VP Eng on
+  the earliest rotations at 5-15 and 15-50 — so
+  the rotation-as-a-norm gets established before
+  the service becomes a single engineer's domain.
+  Set the discipline in the roster, not in a wish
+  list that the first on-call primary ignores
+  under feature-work pressure.
 - **The blameless post-mortem template's
   discipline is in the language.** Read
   [www.etsy.com/codeascraft/blameless-postmortems](https://www.etsy.com/codeascraft/blameless-postmortems)
@@ -762,6 +809,14 @@ Your drill output is complete when:
   secondary / manager escalation with ack
   windows, a named vendor, and a real comp
   number (not a placeholder).
+- The named roster contains every engineer who
+  ships the rotation's services; any engineer
+  not on the rotation is listed with a written
+  exemption reason (the comp-doc managers-at-
+  some-tiers exemption, sabbatical, or parental
+  leave). Chapter 07's hero-rotation anti-
+  pattern is the failure mode this check guards
+  against.
 - At 50-150, the on-call rotation README names
   the error-budget policy — SLO target per
   service, the burn-rate thresholds the policy
