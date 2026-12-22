@@ -118,12 +118,59 @@ and {0-5, 5-15, 15-50, 50-150}:
   ($/month or $/year). Concrete ranges, not
   placeholder ranges — see the starter guidance
   below on comp-band-derived costing.
+- **Cliff trigger for the next-stage transition.**
+  The named operational signal that moves this
+  cell from this stage's shape to the next's.
+  Problem-statement reference: *"CI wall-clock at
+  15, observability opacity at 50, developer-
+  platform ramp cost at 100"*. Concrete at cell
+  level: *"CI wall-clock on the median PR exceeds
+  15 minutes on the main branch"* moves the 5-15
+  test-infrastructure cell to 15-50 (the
+  25-minute-at-15-engineers scenario chapter 06's
+  Motivation section opens with); *"MTTR on the
+  third serious incident climbs past the
+  single-team-opacity threshold because every
+  incident starts with 'whose log stream is
+  this?'"* moves the 15-50 observability cell to
+  50-150 (chapter 06's thirty-minute-to-three-
+  hour example); *"the org has 30+ services and
+  the new-engineer ramp-up time breaches the
+  chapter-02 handbook's named baseline"* moves
+  the 15-50 developer-platform cell to 50-150
+  (chapter 06's *"defer until the org has 30+
+  services"* threshold for the internal
+  developer portal). Calibrate the trigger
+  against the
+  [dora.dev/research](https://dora.dev/research/)
+  bands as a situating tool — a cell whose
+  trigger is *"Lead Time drops out of the
+  high-performer band"* is a concrete signal;
+  *"get Lead Time to elite"* is the
+  goal-ification slip the starter guidance below
+  warns against. The 50-150 row carries no
+  next-stage trigger within this exercise's
+  scope — either leave the cliff-trigger cell
+  blank with a one-line pointer to
+  [`ai-infra-senior-architect`](../../../ai-infra-senior-architect-learning)
+  or name the deeper-architectural cliff the
+  deferral list covers (multi-region, multi-
+  tenancy, bespoke platform layer).
 
-The matrix at minimum has 16 populated cells. Each
-row references the per-category deep-dive; each
-column references the stage's chapter (chapter 01
-for 0-5, chapter 02 for 5-15, chapter 03 for 15-50,
-chapter 04 for 50-150).
+The matrix at minimum has 16 populated cells —
+all 16 carry the four stage-local dimensions
+(investment shape, named tooling, DORA impact,
+cost line), and the 12 cells at 0-5 / 5-15 / 15-50
+also carry a named cliff trigger for the next-
+stage transition. Each row references the
+per-category deep-dive; each column references
+the stage's chapter (chapter 01 for 0-5, chapter
+02 for 5-15, chapter 03 for 15-50, chapter 04 for
+50-150). Without the cliff-trigger annotation the
+matrix reads as a static per-stage snapshot; the
+problem statement's *"anticipating the tax the
+next stage will impose"* discipline is what the
+annotation operationalises.
 
 ### Artifacts 2-5 — Per-category deep-dive files
 
@@ -597,6 +644,31 @@ is the author's own rule of thumb.
   the number follow. [Exercise 05 artifact 5](exercise-05-dora-four-key-measurement-plan.md)
   is the local defence against the goal-
   ification slip.
+- **The cliff trigger is the matrix's
+  anticipation column, not a prediction column.**
+  Chapter 06's Motivation section opens with the
+  25-minute CI at 15 engineers and the three-
+  hour MTTR at 50 engineers — not as forecasts
+  but as the *predictable* outcomes of
+  under-investing the stage before. The cliff-
+  trigger annotation per cell is where that
+  predictability becomes an operational signal
+  the CTO can watch: *"when CI wall-clock on the
+  median PR crosses 15 minutes"*, *"when the
+  third serious incident starts with 'whose log
+  stream is this'"*, *"when the org crosses 30+
+  services and new-engineer ramp-up time
+  breaches the chapter-02 handbook baseline"*.
+  The trigger is a signal, not a schedule — the
+  cell at 5-15 does not know *when* CI will
+  cross 15 minutes, only that it will, and that
+  the investment shape at 15-50 is the response.
+  Do not write *"Q3 2026"* into the cliff-
+  trigger cell; write the signal. The
+  [dora.dev/research](https://dora.dev/research/)
+  band-drop (high → medium) is the annual-
+  re-read calibration against the signal; the
+  per-cell trigger is the operational one.
 - **The comp-band-derived cost line is a
   [`mod-104` chapter 06](../../mod-104-first-engineering-hires-and-team-topology/06-org-chart-career-ladder-and-comp-band.md)
   output, not a new number.** The *"$60k of
@@ -666,6 +738,23 @@ Your drill output is complete when:
   stages) populated with investment shape, named
   tooling, DORA impact, and cost line (engineer-
   weeks per year plus SaaS spend range).
+- The 12 cells at 0-5, 5-15, and 15-50 each name
+  a concrete cliff trigger for the next-stage
+  transition (an operational signal, not a date
+  or a forecast) — chapter 06's Motivation
+  section is the source for the three archetypal
+  triggers (CI wall-clock crossing 15 minutes,
+  MTTR climbing on the opacity-of-shared-logs
+  tax, developer-platform cost after 30+
+  services). The 50-150 row either leaves the
+  cliff-trigger cell blank with a pointer to
+  [`ai-infra-senior-architect`](../../../ai-infra-senior-architect-learning)
+  or names the deeper-architectural cliff the
+  deferral list covers. Cells that cite the
+  [dora.dev/research](https://dora.dev/research/)
+  bands do so as a band-drop signal (*"Lead Time
+  drops out of the high-performer band"*), not
+  as a target (*"get to elite"*).
 - Each per-category deep-dive names the stage-by-
   stage investment, at least one primary-source
   citation per stage, and the at-this-stage
