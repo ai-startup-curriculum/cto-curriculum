@@ -247,6 +247,40 @@ without hunting through prose.
   it is the CTO for every row; that is fine, but write
   it down. At Series-A the first EM (chapter 05) will
   own some rows; note the split.
+- **Name the primary sourcing channel per row, not
+  just the hiring manager.** [Chapter 01's board-
+  conversation section](../01-hiring-plan-against-roadmap-and-runway.md#board-conversation-shape)
+  is direct: a competent board member will not ask
+  "have you thought about diversity" as a surprise
+  fifth question — but a plan whose pipeline defaults
+  to `referral` on every row *is* the failure mode
+  that question would be surfacing, and the CTO
+  should have named the referral-network bias before
+  the meeting. For each row, record the primary
+  sourcing channel the plan assumes — `referral`,
+  `inbound via a named public artifact` (a specific
+  conference talk, blog post, or open-source project
+  the role is meant to pull candidates from),
+  `agency / specialist recruiter` (name the firm or
+  the agency class), `direct-sourced against a named
+  candidate list` (e.g. a conference attendee list, a
+  GitHub-topic shortlist), or `contract-to-hire via
+  [specific platform / network]` — alongside the
+  trigger. More than two consecutive `referral-only`
+  rows is a flag that the pipeline will look like the
+  CTO's existing network — whose shape is set by past
+  collaborators, past employers, and the communities
+  the CTO already participates in — rather than by
+  the roadmap's archetype mix, and is the specific
+  anti-pattern chapter 01 names. The channel-bias
+  rubrics and the interview-loop that actually
+  consumes this pipeline are authored in
+  [`exercise 02`](exercise-02-interview-loop-and-rubrics-authoring.md);
+  this bullet is the hand-off to that exercise, not
+  a substitute for it. Where the channel is not yet
+  decided, write `<sourcing: TBD; default assumption
+  referral>` so the ambiguity is visible rather than
+  silent.
 - **Do not put all founding-engineer archetypes in
   the plan.** By hire #4 or #5 the roadmap requires
   specialists — a data engineer, a security engineer,
@@ -334,6 +368,20 @@ can:
   build-vs-buy row) per hire — no orphan rows.
 - Identify the hiring manager for each row; no "TBD"
   entries in that column.
+- Identify the **primary sourcing channel** for each
+  row — referral, inbound via a named public
+  artifact, agency / specialist recruiter, direct-
+  sourced against a named candidate list, or
+  contract-to-hire. More than two consecutive
+  `referral-only` rows is a flag that the pipeline
+  will mirror the CTO's existing network rather than
+  the roadmap's archetype mix;
+  [chapter 01's board-conversation section](../01-hiring-plan-against-roadmap-and-runway.md#board-conversation-shape)
+  names this as the specific anti-pattern a competent
+  board member would surface if the plan does not
+  surface it first. The downstream channel-bias and
+  interview-loop rubrics are authored in
+  [`exercise 02`](exercise-02-interview-loop-and-rubrics-authoring.md).
 
 The output of this exercise feeds directly into every
 subsequent exercise in this module:
